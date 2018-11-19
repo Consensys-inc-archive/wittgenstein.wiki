@@ -27,12 +27,12 @@ Once you are in this folder you can add your New Protocol **PingPong** which sho
 
 You will also need to define your custom nodes in a separate class as follows
 
-` class PingPongNode extends Node{
+ class PingPongNode extends Node{
      int messagesReceived;
      PingPongNode(){
          super(nb);
      }
-`
+
 Within the custom node class you have to define the node behaviour:
 
       void onPing(PingPongNode from){
@@ -45,16 +45,15 @@ Within the custom node class you have to define the node behaviour:
 
 You can then add as many nodes as needed by calling: 
 
-` network.addNode(new PingPongNode()); `
+ network.addNode(new PingPongNode()); 
 
 ## Defining Message exchange
 
 You need to set the actions triggered by messages which are specific to your protocol as such:
 
-` static class Ping extends Network.Message<PingPongNode> {
+ static class Ping extends Network.Message<PingPongNode> {
         @Override
         public void action(PingPongNode from, PingPongNode to) {
             to.onPing(from);
         }
     } 
-`
