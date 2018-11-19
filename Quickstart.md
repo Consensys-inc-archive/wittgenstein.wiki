@@ -45,15 +45,15 @@ Within the custom node class you have to define the node behaviour:
 
 You can then add as many nodes as needed by calling: 
 
- network.addNode(new PingPongNode()); 
+ `  network.addNode(new PingPongNode());  ` 
 
 ## Defining Message exchange
 
 You need to set the actions triggered by messages which are specific to your protocol as such:
 
- static class Ping extends Network.Message<PingPongNode> {
+ ` static class Ping extends Network.Message<PingPongNode> {
         @Override
         public void action(PingPongNode from, PingPongNode to) {
             to.onPing(from);
         }
-    } 
+    } `
