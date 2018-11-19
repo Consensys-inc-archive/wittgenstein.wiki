@@ -35,13 +35,13 @@ You will also need to define your custom nodes in a separate class as follows
 `
 Within the custom node class you have to define the node behaviour:
 
-     ` void onPing(PingPongNode from){
+      void onPing(PingPongNode from){
         network.send(new Pong(), this, from);
         }
 
         void onPong(PingPongNode from) {
             messagesReceived++;
-        }`
+        }
 
 You can then add as many nodes as needed by calling: 
 
@@ -56,4 +56,5 @@ You need to set the actions triggered by messages which are specific to your pro
         public void action(PingPongNode from, PingPongNode to) {
             to.onPing(from);
         }
-    } `
+    } 
+`
