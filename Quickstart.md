@@ -15,7 +15,7 @@ During this tutorial you will learn how to implement a new Protocol by defining 
 
 You can add a new protocol by adding a new class in the following path:
 
-`wittgenstein/src/main/java/net/consensys/wittgenstein/protocol`
+` wittgenstein/src/main/java/net/consensys/wittgenstein/protocol `
 
 Once you are in this folder you can add your New Protocol **PingPong** which should start like:
 
@@ -34,7 +34,8 @@ You will also need to define your custom nodes in a separate class as follows
      }
 `
 Within the custom node class you have to define the node behaviour:
-     `void onPing(PingPongNode from){
+
+     ` void onPing(PingPongNode from){
         network.send(new Pong(), this, from);
         }
 
@@ -44,15 +45,15 @@ Within the custom node class you have to define the node behaviour:
 
 You can then add as many nodes as needed by calling: 
 
-` network.addNode(new PingPongNode());`
+` network.addNode(new PingPongNode()); `
 
 ## Defining Message exchange
 
 You need to set the actions triggered by messages which are specific to your protocol as such:
 
-`static class Ping extends Network.Message<PingPongNode> {
+` static class Ping extends Network.Message<PingPongNode> {
         @Override
         public void action(PingPongNode from, PingPongNode to) {
             to.onPing(from);
         }
-    }`
+    } `
