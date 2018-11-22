@@ -13,30 +13,34 @@ During this tutorial you will learn how to implement a new Protocol by defining 
 
 ## Creating a New Protocol
 
-You can add a new protocol by adding a new class in the following path:
+To add a new protocol go to the following path:
 
 ```java
  wittgenstein/src/main/java/net/consensys/wittgenstein/protocol 
 ```
 
-Once you are in this folder you can add your New Protocol **PingPong** which should start like:
+Once you are in this folder you can add a new class for your New Protocol, in this case we will call it **PingPong** and the class should implement the **Protocol** interface:
 
 
 ```java
 public class PingPong implements Protocol{...}
 ```
+For every new protocol you create you will need to have,
+* An initialization method, where nodes are added **void init()**,
+* A method that allows you to copy the protocol, ** Protocol copy()**,
+* And you will need to setup your network with any specifications needed **Network<?> network();**
 
+## Creating Protocol Specific Nodes
 
-
-You will also need to define your custom nodes in a separate class as follows
+Inside your protocol class you can define your custom nodes by extending the **Node** class, like in the following example: 
 ```java
  class PingPongNode extends Node{
      int messagesReceived;
      PingPongNode(){
-         super(nb);
+         super(network.rd,nb);
      }
 ```
-Within the custom node class you have to define the node behaviour:
+You will have to define the node behaviour inside the custom node class, you can add as many methods as needed, the following is an example of hot to react upon receiving a Ping from a node:
 ```java
   void onPing(PingPongNode from){
     network.send(new Pong(), this, from);
@@ -46,12 +50,34 @@ Within the custom node class you have to define the node behaviour:
      messagesReceived++;
   }
 ```
-You can then add as many nodes as needed by calling: 
+And you will have to define the position of the nodes in the network, which can be setup random or with specified coordinates. The following example shows the random position setup:
+```java
+private final Node.NodeBuilder nb = new Node.NodeBuilderWithRandomPosition();
+```
+## Setting Up Nodes Your Nodes In The Network:
+
+To add any given number of nodes you can use the following code bit and adjust to the number of nodes needed, which implements the **init()** methods as specified by the Protocol interface: 
 
  ```  java
-  network.addNode(new PingPongNode());  
+  @Override
+  public void init() {
+    for (int i = 0; i < 1000; i++) {
+      network.addNode(new PingPongNode());
+    }
+  }
 ```
 
+## Defining The Network
+
+For your protocol to run you need to create the network in which it will run and define the type of nodes that will participate in the network:
+```java
+private final Network<PingPongNode> network = new Network<>();
+@Override
+  public Network<PingPongNode> network() {
+    return network;
+  }
+
+```
 ## Defining Message exchange
 
 You need to set the actions triggered by messages which are specific to your protocol as such:
@@ -64,3 +90,4 @@ You need to set the actions triggered by messages which are specific to your pro
         }
     } 
 ```
+For a complete version of this example go to the Protocol folder and find the PingPong Class.
