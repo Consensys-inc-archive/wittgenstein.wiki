@@ -26,8 +26,8 @@ Once you are in this folder you can add a new class for your New Protocol, in th
 public class PingPong implements Protocol{...}
 ```
 For every new protocol you create you will need to have,
-* An initialization method, where nodes are added **void init()**,
-* A method that allows you to copy the protocol, ** Protocol copy()**,
+* An initialization method, where nodes are added called **void init()**,
+* A method that allows you to copy the protocol, **Protocol copy()**,
 * And you will need to setup your network with any specifications needed **Network<?> network();**
 
 ## Creating Protocol Specific Nodes
