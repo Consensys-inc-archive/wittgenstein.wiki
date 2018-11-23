@@ -6,7 +6,7 @@ This tutorial will show you how to implement your own protocol and test differen
 * Whether or not the nodes are byzantine.
 * Partition the network
 * Use different distributions or data for latency 
-* Run Conditional or Periodic tasks upon message receive
+* Run Conditional or Periodic tasks upon message arrival
 * Setup byzantine nodes and define their behaviour
 
 During this tutorial you will learn how to implement a new Protocol by defining the message exchange between nodes, create specialized nodes and run the network for a specified time.
